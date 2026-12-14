@@ -31,6 +31,13 @@ export function HomePage() {
           <div className="proof-footnote">*Company booklet figures, confirm current approved numbers.</div>
         </div>
       </section>
+      <div className="signal-marquee" aria-hidden="true">
+        <div className="signal-marquee-track">
+          {[0, 1].map((copy) => <div className="signal-marquee-copy" key={copy}>
+            <span>SPARK</span><i>✳</i><span>ANALYZE</span><i>✳</i><span>VERIFY</span><i>✳</i><span>REPEAT</span><i>✳</i>
+          </div>)}
+        </div>
+      </div>
       <FeaturedProducts />
       <MetalExplorer />
       <section id="how-it-works" className="section process-section">

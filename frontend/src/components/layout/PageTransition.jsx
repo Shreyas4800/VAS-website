@@ -6,10 +6,10 @@ export function PageTransition({ children }) {
 
   return createElement(motion.main, {
     className: 'page-transition',
-    initial: shouldReduceMotion ? false : { opacity: 0, x: 18 },
-    animate: { opacity: 1, x: 0 },
-    exit: shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -14 },
-    transition: { duration: shouldReduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] },
+    initial: shouldReduceMotion ? false : { opacity: 0, x: 24, scale: 0.985, filter: 'blur(7px)' },
+    animate: { opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' },
+    exit: shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -18, scale: 0.992, filter: 'blur(5px)' },
+    transition: { duration: shouldReduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] },
     children,
   })
 }
