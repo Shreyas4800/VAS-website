@@ -23,8 +23,9 @@ export function AuthProvider({ children }) {
     Promise.resolve().then(refreshUser)
   }, [refreshUser])
 
-  async function signIn(credentials) {
-    const response = await apiRequest('/auth/login', { method: 'POST', body: credentials })
+  async function signIn(credentials, accountType = 'customer') {
+    const endpoint = accountType === 'admin' ? '/auth/admin/login' : '/auth/login'
+    const response = await apiRequest(endpoint, { method: 'POST', body: credentials })
     setUser(response.data.user)
     return response.data.user
   }

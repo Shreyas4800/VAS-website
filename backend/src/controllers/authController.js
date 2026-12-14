@@ -16,11 +16,26 @@ async function register(req, res) {
   return res.status(201).json({ data: { user: publicUser(user) } });
 }
 
-async function login(req, res) {
-  const user = await User.findOne({ email: req.body.email }).select('+passwordHash');
-  const passwordMatches = user && await bcrypt.compare(req.body.password, user.passwordHash);
+async function authenticateCredentials(email, password, requiredRole) {
+  const user = await User.findOne({ email }).select('+passwordHash');
+  const passwordMatches = user && await bcrypt.compare(password, user.passwordHash);
 
-  if (!passwordMatches) throw new AppError(401, 'Email or password is incorrect', 'INVALID_CREDENTIALS');
+  if (!passwordMatches || (requiredRole && user.role !== requiredRole)) {
+    throw new AppError(401, 'Email or password is incorrect', 'INVALID_CREDENTIALS');
+  }
+
+  return user;
+}
+
+async function login(req, res) {
+  const user = await authenticateCredentials(req.body.email, req.body.password);
+
+  issueSession(user, res);
+  return res.json({ data: { user: publicUser(user) } });
+}
+
+async function adminLogin(req, res) {
+  const user = await authenticateCredentials(req.body.email, req.body.password, 'admin');
 
   issueSession(user, res);
   return res.json({ data: { user: publicUser(user) } });
@@ -36,4 +51,4 @@ async function logout(req, res) {
   return res.json({ data: { message: 'Signed out successfully' } });
 }
 
-module.exports = { register, login, me, logout };
+module.exports = { register, login, adminLogin, me, logout };

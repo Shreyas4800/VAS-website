@@ -10,6 +10,7 @@ const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHe
 
 router.post('/register', loginLimiter, validate(registerSchema), authController.register);
 router.post('/login', loginLimiter, validate(loginSchema), authController.login);
+router.post('/admin/login', loginLimiter, validate(loginSchema), authController.adminLogin);
 router.get('/me', authenticate, authController.me);
 router.post('/logout', authController.logout);
 
