@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHero } from '../components/ui/PageHero.jsx'
-import { ProductCard } from '../components/products/ProductCard.jsx'
+import { ProductMarquee } from '../components/products/ProductMarquee.jsx'
 import { apiRequest } from '../services/api.js'
 
 export function ProductsPage() {
@@ -48,7 +48,7 @@ export function ProductsPage() {
           </div>
           {error && <div className="empty-state" role="alert">{error}</div>}
           {!error && loading && <div className="empty-state" role="status">Finding instruments…</div>}
-          {!error && !loading && products.length > 0 && <div className="product-grid">{products.map((product) => <ProductCard key={product._id} product={product} />)}</div>}
+          {!error && !loading && products.length > 0 && <ProductMarquee products={products} />}
           {!error && !loading && products.length === 0 && <div className="empty-state">No instruments match that search. Try another model name or category.</div>}
           <div className="catalog-note"><span>NEED A HAND CHOOSING?</span><p>Our team can help you match an instrument to your alloy mix, throughput, and lab workflow.</p><Link className="text-link" to="/contact">Talk with a specialist <ArrowUpRight size={16} /></Link></div>
         </div>

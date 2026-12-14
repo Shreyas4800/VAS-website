@@ -133,6 +133,18 @@ h1, h2, h3, h4, .wordmark-mark, .section-title, .page-hero h1 { font-family: var
 .product-art-label i { background: var(--color-acid); box-shadow: 0 0 10px var(--color-acid); }
 .save-product-wrap .save-product { border-radius: 6px; }
 .range-note { color: #6b7a91; font-size: 12px; }
+.product-marquee-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 18px; }
+.product-marquee-toolbar > p { margin: 0; color: #65748d; font: 10px var(--font-mono); letter-spacing: .16em; }
+.product-marquee-toggle { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 1px solid #d4deed; border-radius: 999px; color: #17243a; background: #fff; font-size: 12px; font-weight: 700; transition: border-color .2s, color .2s, background .2s, transform .2s; }
+.product-marquee-toggle:hover:not(:disabled) { border-color: var(--color-blue); color: var(--color-blue); transform: translateY(-2px); }
+.product-marquee-toggle:disabled { color: #718098; cursor: default; }
+.product-marquee { position: relative; overflow: hidden; margin-inline: -2px; padding: 2px; mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent); }
+.product-marquee-track, .product-marquee-group { display: flex; width: max-content; align-items: stretch; }
+.product-marquee-track { will-change: transform; }
+.product-marquee-group { flex: none; gap: 22px; padding-right: 22px; }
+.product-marquee-group .product-card { display: block; width: clamp(320px, 30vw, 410px); min-width: 0; flex: 0 0 clamp(320px, 30vw, 410px); }
+.product-marquee-group .product-art { height: 300px; }
+.product-marquee:focus-within .product-marquee-toggle { border-color: var(--color-blue); }
 
 /* Applications, process, story, and contact */
 .applications-section { background: linear-gradient(125deg, #254fe7 0%, #315cf5 48%, #203fc1 100%); }
@@ -359,6 +371,10 @@ h1, h2, h3, h4, .wordmark-mark, .section-title, .page-hero h1 { font-family: var
   .product-card-body { padding: 22px 20px 17px; }
   .product-card h3 { font-size: 27px; }
   .product-card p { font-size: 13px; }
+  .product-marquee-toolbar { margin-bottom: 14px; }
+  .product-marquee-group { gap: 16px; padding-right: 16px; }
+  .product-marquee-group .product-card { width: min(84vw, 410px); flex-basis: min(84vw, 410px); }
+  .product-marquee-group .product-art { height: 255px; }
   .applications-section { padding-block: 75px; }
   .applications-copy h2, .contact-copy h2 { font-size: clamp(46px, 11vw, 65px); }
   .applications-copy > p, .contact-copy > p { font-size: 15px; }
